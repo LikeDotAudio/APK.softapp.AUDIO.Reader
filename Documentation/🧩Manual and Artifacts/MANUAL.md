@@ -52,6 +52,6 @@ The top bar has **Play**, **Pause**, **Format Text**, **Clear Text** and **Notes
 
 ## Limits
 * One spoken piece has at most 150 characters.
-* Numbers of 1,000,000 or more are removed from the text.
+* The reader removes numbers of 1,000,000 or more from the text.
 * The reader keeps data in this browser only.
 * The reader uses no broker.
