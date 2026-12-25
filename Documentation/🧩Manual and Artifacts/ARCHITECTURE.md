@@ -1,7 +1,7 @@
 # Architecture — AUDIO.reader (Read.Like.audio)
 
 ## Use
-Open `src/index.html` (Launch Pad: **Read** 🗣, or https://read.like.audio/). Paste text or Markdown — it is formatted on paste (**Format Text** re-runs it) — and press **Play**. The prompter replaces the text box, centres the sentence being read and highlights the word; `#`…`######` headings build the chapter sidebar (click to jump). Tick a line's box to keep it in **Notes**. Speed (0.5–2×, default 1.3×), voice, text size and **Change voice every chapter** sit in the header.
+Open `src/index.html` (Launch Pad: **Read** 🗣, or https://read.like.audio/). Paste text or Markdown — it is formatted on paste (**Format Text** re-runs it) — and press **Play**. The prompter replaces the text box, centres the sentence being read and highlights the word; `#`…`######` headings build the chapter sidebar (click to jump). Tick a line's box to keep it in **Notes**. Speed (0.5–2×, default 1.3×), voice, text size and **Change voice every chapter** sit in the header. After Play, the text box stays hidden until the page reloads.
 
 ## Files
 | File | Role |

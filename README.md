@@ -47,7 +47,7 @@ It has no build step, framework or package dependency, and makes no network requ
 
 Inside APK.audio the page is served by the portal at `/APK:Softapps/AUDIO/AUDIO.reader/src/index.html` (the `app` field of `display.json`). `display.json` declares no `topic`: nothing publishes, so the OS gives the display its default identity (`APK.audio/Gui/Display/<name>`).
 
-For deployment, the repository contains a continuous delivery pipeline (`.github/workflows/ftp-deploy.yml`) that uploads `src/` to an FTPS server (`FTP_SERVER` / `FTP_USERNAME` / `FTP_PASSWORD` secrets) whenever a push to the `master` branch occurs, once `node --test` has passed. This repository's branch is `master`, not `main`.
+For deployment, `.apk.deploy.ini` is read by the APK.audio deploy script. It runs `node --test`, then copies `src/` to the server over FTPS. This repository uses the `main` branch.
 
 Remote: https://github.com/LikeDotAudio/APK.softapp.AUDIO.Reader.git. (The header link in `src/index.html` points at `github.com/LikeDotAudio/Read.Like.audio`.) In the parent repository it is the submodule `PODS/POD.THIN/Softapps/AUDIO/AUDIO.reader`. (The `AUDIO.Reader` symlink beside it was removed in PLAN-3418.01: it collided with this folder on case-insensitive checkouts.)
 
@@ -63,6 +63,12 @@ The principles the code follows, and where it shows them:
 
 ## Documentation
 The wiki — principles, architecture, delivery, known issues — starts at [Documentation/README.md](Documentation/README.md).
+
+## Manual and references
+* [User manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md)
+* [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md)
+* [Character of the code](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md)
+* [Development ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 13:37 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)

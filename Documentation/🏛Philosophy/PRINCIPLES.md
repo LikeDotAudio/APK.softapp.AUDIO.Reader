@@ -13,4 +13,5 @@ The README's Philosophy section, pointed at the lines that keep each rule. Ecosy
 | **The stored keys do not change.** The `synthesize_*` names are the ones every release has written, so a saved place survives any update; renaming one would need a read-old-write-new step in `store.js`. | `src/store.js` `STORE_KEYS` |
 
 ## Where it falls short
+- After Play, the text box is hidden and no control shows it again. **Clear Text** empties the box but keeps the prompter.
 - It knows no broker. The Soft Apps doctrine makes the bus a soft app's door out; nothing publishes, so `display.json` declares no `topic` (WS-03).
