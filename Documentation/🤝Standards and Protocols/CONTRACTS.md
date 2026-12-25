@@ -60,3 +60,18 @@ The `env` lines name secret slots. The values are not in the repository (`.apk.d
 
 ## Tests
 `node --test` runs the four files in `test/`.
+
+## Browser APIs and voice rules
+* `speechSynthesis` and `SpeechSynthesisUtterance`, with `onend`, `onerror`, `onboundary` (word offsets) and `onvoiceschanged` (`src/speech.js:58`). `createSpeech` returns `voices`, `onVoicesChanged`, `speaking`, `paused`, `pause`, `resume`, `stop` and `say(text, { voice, rate, onDone, onError, onWord })` (`src/speech.js:73`).
+* Voices sort English first, then names matching `Google|Premium|Enhanced`, then by name (`src/speech.js:15`).
+* Notes copy with `navigator.clipboard.writeText` (`src/NoteBook.js`).
+* A full store raises the `storage_full` problem (`src/script.js:43`).
+
+## Chunking limits
+A sentence over `CHUNK_MAX` splits at `,` `;` `:`, then at a space (`src/chunker.js:12`). A period after a listed abbreviation (`Mr`, `Dr`, `etc` and others) or a single initial does not end a sentence (`src/chunker.js:7`).
+
+## Audit coverage
+Read: `display.json`, `src/store.js`, `src/chunker.js`, `src/speech.js`, `src/behaviours.js` (comment lines omitted), `.apk.deploy.ini`.
+Read in part (searched for storage, events, scripts and describe): `src/script.js`, `src/Prompter.js`, `src/Header.js`, `src/NoteBook.js`, `src/index.html`.
+Not read: `README.md`, `src/styles.css`, `test/*.test.js`. `src/vendor/` is vendored code.
+
